@@ -42,5 +42,10 @@ public interface PordutoRepository extends JpaRepository<Produto, Long> {
     List<Produto> buscarProdutosPorLetraInicial(@Param("letra") String letra);
 
 
+    @Query("SELECT AVG(p.preco) FROM produto p")
+    Double calcularMediaPrecoProdutos();
+
+
+
 
 }
