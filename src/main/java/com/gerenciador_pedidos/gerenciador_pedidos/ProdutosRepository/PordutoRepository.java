@@ -30,7 +30,8 @@ public interface PordutoRepository extends JpaRepository<Produto, Long> {
 
     Long countByPrecoLessThanOrNomeContaining(Double preco, String termo);
 
-    List<Produto> findTop3Bypreco(Double preco);
+    @Query(value = "SELECT * FROM produto ORDER BY preco DESC LIMIT 5", nativeQuery = true)
+    List<Produto> buscarTop5ProdutosMaisCaros();
 
     @Query("SELECT p FROM produto p ORDER BY p.preco ASC")
     List<Produto> buscarOrdenadoPorPrecoAsc();
@@ -44,6 +45,10 @@ public interface PordutoRepository extends JpaRepository<Produto, Long> {
 
     @Query("SELECT AVG(p.preco) FROM produto p")
     Double calcularMediaPrecoProdutos();
+
+
+    @Query("SELECT MAX(p.preco) FROM Produto p WHERE p.categoria.nome = :categoria")
+    Double buscarPrecoMaximoPorCategoria(@Param("categoria") String categoria);
 
 
 
