@@ -1,0 +1,102 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+entity "usuario" as U {
+ * id : BIGINT <<PK>>
+ --
+ * nome : VARCHAR(100)
+ * login : VARCHAR(60) <<UQ>>
+ * senha_hash : VARCHAR(200)
+ * ativo : BOOLEAN
+}
+entity "cliente" as C {
+ * id : BIGINT <<PK, FK usuario>>
+ --
+ * cpf : VARCHAR(11) <<UQ>>
+}
+entity "funcionario" as F {
+ * id : BIGINT <<PK, FK usuario>>
+ --
+ * cargo : VARCHAR(60)
+}
+entity "administrador" as A {
+ * id : BIGINT <<PK, FK usuario>>
+}
+entity "telefone" as T {
+ * id : BIGINT <<PK>>
+ --
+ * cliente_id : BIGINT <<FK>>
+ * numero : VARCHAR(15)
+ * tipo : VARCHAR(20)
+}
+entity "email" as E {
+ * id : BIGINT <<PK>>
+ --
+ * cliente_id : BIGINT <<FK>>
+ * endereco : VARCHAR(150)
+}
+entity "conta_bancaria" as B {
+ * id : BIGINT <<PK>>
+ --
+ * cliente_id : BIGINT <<FK>>
+ * banco : VARCHAR(60)
+ * agencia : VARCHAR(10)
+ * numero : VARCHAR(20)
+ * saldo : NUMERIC(15,2)
+ * data_saldo : DATE
+}
+entity "investimento" as I {
+ * id : BIGINT <<PK>>
+ --
+ * cliente_id : BIGINT <<FK>>
+ * tipo : VARCHAR(30)
+ * valor_investido : NUMERIC(15,2)
+}
+entity "contato" as K {
+ * id : BIGINT <<PK>>
+ --
+ * cliente_id : BIGINT <<FK>>
+ * funcionario_id : BIGINT <<FK>>
+ * forma : VARCHAR(20)
+ * data_contato : DATE
+ * produto_assunto : VARCHAR(200)
+ * status : VARCHAR(20)
+ data_agendada : DATE
+}
+U ||--o| C
+U ||--o| F
+U ||--o| A
+C ||--o{ T
+C ||--o{ E
+C ||--o{ B
+C ||--o{ I
+C ||--o{ K
+F ||--o{ K
+T -[hidden]right- E
+B -[hidden]right- I
+note top of U
+ Aplicação: especialização total e disjunta.
+ Cada usuário é cliente, funcionário OU administrador.
+ O SQL isolado não impõe essa exclusividade.
+end note
+legend bottom
+ * campo obrigatório | PK chave primária | FK chave estrangeira | UQ único
+ Cada tabela filha referencia exatamente um pai. Coleções do cliente: 0..N.
+ Cliente e funcionário: N:N por eventos em contato; o mesmo par pode se repetir.
+endlegend
+
+@enduml

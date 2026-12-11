@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+[*] --> Solicitado : cliente solicita
+[*] --> Realizado : equipe registra atendimento
+Solicitado --> Agendado : agendar(hoje ou futuro)
+Solicitado --> Realizado : concluir()
+Agendado --> Agendado : reagendar(hoje ou futuro)
+Agendado --> Realizado : concluir()
+Realizado --> [*]
+note right of Realizado
+ dataContato passa a ser a data da conclusão.
+ dataAgendada é conservada como referência.
+ Um contato realizado não pode ser reagendado.
+end note
+
+@enduml
