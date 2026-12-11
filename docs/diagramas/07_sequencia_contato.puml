@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+hide footbox
+actor Funcionário as F
+participant MenuConsole as M
+participant SistemaService as S
+participant ContatoRepository as R
+database "Banco de dados" as B
+F -> M : CPF, forma e assunto
+M -> S : registrarContato(ator, cpf, funcionarioId, forma, assunto)
+activate S
+S -> S : validar usuário ativo e permissão\nlocalizar cliente e funcionário
+alt dados válidos
+ S -> R : save(novo Contato)
+ R -> B : INSERT contato (FKs, data, assunto, status)
+ B --> R : ID gerado
+ R --> S : contato
+ S --> M : contato
+ M --> F : operação concluída
+else dados inválidos
+ S --> M : exceção de validação
+ M --> F : motivo da rejeição
+end
+deactivate S
+
+@enduml

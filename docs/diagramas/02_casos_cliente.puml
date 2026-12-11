@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+left to right direction
+actor Visitante as V
+actor Cliente as C
+rectangle "Sistema - cliente" {
+ usecase "UC01\nCadastrar cliente" as UC1
+ usecase "UC02\nEntrar e alterar senha" as UC2
+ usecase "UC03\nAtualizar dados pessoais" as UC3
+ usecase "UC04\nConsultar contas e investimentos" as UC4
+ usecase "UC05\nConsultar histórico de contatos" as UC5
+ usecase "UC06\nSolicitar contato" as UC6
+}
+V -- UC1
+C -- UC2
+C -- UC3
+C -- UC4
+C -- UC5
+C -- UC6
+note bottom of C
+ Após entrar, o cliente acessa
+ somente seu próprio cadastro.
+end note
+
+@enduml

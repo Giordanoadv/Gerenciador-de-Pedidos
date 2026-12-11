@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+class Cliente {
+ - cpf : String
+}
+class Funcionario {
+ - cargo : String
+}
+class ContaBancaria {
+ - id : Long
+ - cliente : Cliente
+ - banco : String
+ - agencia : String
+ - numero : String
+ - saldo : BigDecimal
+ - dataSaldo : LocalDate
+ + atualizarSaldo(valor, data) : void
+}
+class Investimento {
+ - id : Long
+ - cliente : Cliente
+ - tipo : Tipo
+ - valorInvestido : BigDecimal
+}
+class Contato {
+ - id : Long
+ - cliente : Cliente
+ - funcionario : Funcionario
+ - forma : Forma
+ - dataContato : LocalDate
+ - produtoAssunto : String
+ - status : Status
+ - dataAgendada : LocalDate
+ + agendar(data) : void
+ + concluir() : void
+}
+Cliente "1" -- "0..*" ContaBancaria
+Cliente "1" -- "0..*" Investimento
+Cliente "1" -- "0..*" Contato
+Funcionario "1" -- "0..*" Contato
+note bottom of Contato
+ Classe associativa com identidade própria por atendimento.
+ Não há unicidade do par cliente/funcionário.
+ Coordenação de casos de uso: SistemaService.
+ As duas vistas de classes formam o mesmo modelo.
+end note
+
+@enduml

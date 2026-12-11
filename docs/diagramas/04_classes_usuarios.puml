@@ -1,0 +1,68 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+abstract class Usuario {
+ - id : Long
+ - nome : String
+ - login : String
+ - senhaHash : String
+ - ativo : boolean
+ + autenticar(senha) : boolean
+ + atualizarSenha(senha) : void
+ + atualizarNome(nome) : void
+ + definirAtivo(ativo) : void
+ {abstract} + getPerfil() : String
+}
+class Cliente {
+ - cpf : String
+ - telefones : List<Telefone>
+ - emails : List<Email>
+ + adicionarTelefone(numero, tipo) : void
+ + adicionarEmail(endereco) : void
+ + removerTelefone(id) : void
+ + removerEmail(id) : void
+}
+class Funcionario {
+ - cargo : String
+ + getPerfil() : String
+}
+class Administrador {
+ + getPerfil() : String
+}
+class Telefone {
+ - id : Long
+ - cliente : Cliente
+ - numero : String
+ - tipo : Tipo
+}
+class Email {
+ - id : Long
+ - cliente : Cliente
+ - endereco : String
+}
+Usuario <|-- Cliente
+Usuario <|-- Funcionario
+Usuario <|-- Administrador
+Cliente "1" *-- "0..*" Telefone
+Cliente "1" *-- "0..*" Email
+note bottom of Cliente
+ Composição: telefone e email pertencem a um cliente.
+ orphanRemoval remove o dependente retirado da coleção.
+ Herança JOINED: tabelas das subclasses compartilham o ID.
+end note
+
+@enduml

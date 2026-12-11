@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #526575
+skinparam classBackgroundColor #F4F8FA
+skinparam classBorderColor #253C50
+skinparam classAttributeIconSize 0
+skinparam usecaseBackgroundColor #EDF7F5
+skinparam usecaseBorderColor #187E78
+skinparam actorBorderColor #253C50
+skinparam packageBorderColor #B7C8D1
+skinparam roundcorner 8
+skinparam linetype ortho
+hide circle
+
+left to right direction
+actor Funcionário as F
+actor Administrador as A
+A --|> F
+rectangle "Sistema - equipe" {
+ usecase "UC02\nEntrar e alterar senha" as U2
+ usecase "UC07\nGerenciar dados de clientes" as U7
+ usecase "UC08\nCadastrar conta e atualizar saldo" as U8
+ usecase "UC09\nCadastrar e consultar investimentos" as U9
+ usecase "UC10\nRegistrar contato realizado" as U10
+ usecase "UC11\nAgendar e concluir contato" as U11
+ usecase "UC12\nGerar relatório de clientes" as U12
+ usecase "UC13\nCadastrar funcionário" as U13
+ usecase "UC14\nListar e ativar/inativar usuários" as U14
+}
+F -- U2
+F -- U7
+F -- U8
+F -- U9
+F -- U10
+F -- U11
+F -- U12
+A -- U13
+A -- U14
+note bottom of A
+ Generalização de papéis: administrador tem
+ as permissões da equipe. Na estrutura Java,
+ ambos herdam de Usuario.
+end note
+
+@enduml
